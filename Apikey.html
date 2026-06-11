@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Keys - Soryadav AI</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.box{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+font-weight:600;
+}
+
+.key-box{
+margin-top:20px;
+padding:15px;
+background:#0f172a;
+border-radius:10px;
+word-break:break-all;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔑 Soryadav AI API Keys</h1>
+
+<div class="box">
+
+<label>Project Name</label>
+<input id="projectName" placeholder="My Project">
+
+<label>Model</label>
+<select id="model">
+<option>Flash</option>
+<option>Flash Pro</option>
+<option>Ultra</option>
+</select>
+
+<label>Expiry</label>
+<select id="expiry">
+<option>1 Day</option>
+<option>7 Days</option>
+<option>30 Days</option>
+<option>Unlimited</option>
+</select>
+
+<button onclick="generateKey()">
+Generate API Key
+</button>
+
+<div class="key-box" id="apiKey">
+No Key Generated
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateKey(){
+
+const chars =
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+let key="SRY_";
+
+for(let i=0;i<40;i++){
+
+key += chars.charAt(
+Math.floor(Math.random()*chars.length)
+);
+
+}
+
+document.getElementById("apiKey").innerText=key;
+
+localStorage.setItem("apiKey",key);
+
+}
+
+</script>
+
+</body>
+</html>

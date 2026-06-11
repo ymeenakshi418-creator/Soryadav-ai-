@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Soryadav AI Chat</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.chat-container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.chat-box{
+height:500px;
+overflow-y:auto;
+background:#1e293b;
+border-radius:15px;
+padding:15px;
+}
+
+.message{
+padding:10px 15px;
+margin:10px 0;
+border-radius:12px;
+width:fit-content;
+max-width:80%;
+}
+
+.user{
+background:#38bdf8;
+margin-left:auto;
+}
+
+.bot{
+background:#334155;
+}
+
+.input-area{
+display:flex;
+margin-top:15px;
+gap:10px;
+}
+
+.input-area input{
+flex:1;
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+.input-area button{
+padding:15px 25px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:white;
+cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div class="chat-container">
+
+<h2>Soryadav AI Chat</h2>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-area">
+<input type="text" id="msg" placeholder="Type a message">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+const msg=document.getElementById("msg").value;
+
+if(!msg)return;
+
+const chatBox=document.getElementById("chatBox");
+
+chatBox.innerHTML+=`
+<div class="message user">${msg}</div>
+`;
+
+let reply="Hello! I am Soryadav AI.";
+
+if(msg.toLowerCase().includes("hi"))
+reply="Hello Rahul 👋";
+
+if(msg.toLowerCase().includes("name"))
+reply="My name is Soryadav AI";
+
+chatBox.innerHTML+=`
+<div class="message bot">${reply}</div>
+`;
+
+document.getElementById("msg").value="";
+
+chatBox.scrollTop=chatBox.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
